@@ -37,9 +37,33 @@
   ],
   "images": [
     {
-      "id": "30be252a19164cf6bb6b793ebdc7742c",
-      "name": "30be252a19164cf6bb6b793ebdc7742c.jpg",
-      "file": "media/照片/肖像/30be252a19164cf6bb6b793ebdc7742c.jpg",
+      "id": "_ASC9285",
+      "name": "_ASC9285.JPG",
+      "file": "media/照片/肖像/_ASC9285.JPG",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_ASC9305",
+      "name": "_ASC9305.JPG",
+      "file": "media/照片/肖像/_ASC9305.JPG",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_ASC9306",
+      "name": "_ASC9306.jpg",
+      "file": "media/照片/肖像/_ASC9306.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_ASC9316",
+      "name": "_ASC9316.jpg",
+      "file": "media/照片/肖像/_ASC9316.jpg",
       "category": "肖像",
       "type": "image",
       "featured": false
@@ -96,6 +120,14 @@
       "id": "_DSC0870",
       "name": "_DSC0870.jpg",
       "file": "media/照片/肖像/_DSC0870.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC7692",
+      "name": "_DSC7692.jpg",
+      "file": "media/照片/肖像/_DSC7692.jpg",
       "category": "肖像",
       "type": "image",
       "featured": false
@@ -272,46 +304,6 @@
       "id": "_MGM8835",
       "name": "_MGM8835.jpg",
       "file": "media/照片/肖像/_MGM8835.jpg",
-      "category": "肖像",
-      "type": "image",
-      "featured": false
-    },
-    {
-      "id": "_aSC9260",
-      "name": "_aSC9260.JPG",
-      "file": "media/照片/肖像/_aSC9260.JPG",
-      "category": "肖像",
-      "type": "image",
-      "featured": false
-    },
-    {
-      "id": "_aSC9261",
-      "name": "_aSC9261.JPG",
-      "file": "media/照片/肖像/_aSC9261.JPG",
-      "category": "肖像",
-      "type": "image",
-      "featured": false
-    },
-    {
-      "id": "_aSC9285",
-      "name": "_aSC9285.JPG",
-      "file": "media/照片/肖像/_aSC9285.JPG",
-      "category": "肖像",
-      "type": "image",
-      "featured": false
-    },
-    {
-      "id": "_aSC9306",
-      "name": "_aSC9306.jpg",
-      "file": "media/照片/肖像/_aSC9306.jpg",
-      "category": "肖像",
-      "type": "image",
-      "featured": false
-    },
-    {
-      "id": "_aSC9316",
-      "name": "_aSC9316.jpg",
-      "file": "media/照片/肖像/_aSC9316.jpg",
       "category": "肖像",
       "type": "image",
       "featured": false
