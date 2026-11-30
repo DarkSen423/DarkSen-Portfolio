@@ -1,0 +1,197 @@
+{
+  "photoCategories": [
+    {
+      "id": "肖像",
+      "label": "肖像"
+    },
+    {
+      "id": "风景",
+      "label": "风景"
+    },
+    {
+      "id": "建筑",
+      "label": "建筑"
+    },
+    {
+      "id": "静物",
+      "label": "静物"
+    },
+    {
+      "id": "街头",
+      "label": "街头"
+    }
+  ],
+  "videoCategories": [
+    {
+      "id": "短片",
+      "label": "短片"
+    },
+    {
+      "id": "纪录",
+      "label": "纪录"
+    },
+    {
+      "id": "广告",
+      "label": "广告"
+    }
+  ],
+  "images": [
+    {
+      "id": "光的阶梯",
+      "name": "光的阶梯.jpg",
+      "file": "media/照片/建筑/光的阶梯.jpg",
+      "category": "建筑",
+      "type": "image",
+      "featured": true
+    },
+    {
+      "id": "混凝土",
+      "name": "混凝土.jpg",
+      "file": "media/照片/建筑/混凝土.jpg",
+      "category": "建筑",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "立面研究",
+      "name": "立面研究.jpg",
+      "file": "media/照片/建筑/立面研究.jpg",
+      "category": "建筑",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "侧影",
+      "name": "侧影.jpg",
+      "file": "media/照片/肖像/侧影.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": true
+    },
+    {
+      "id": "手部研究",
+      "name": "手部研究.jpg",
+      "file": "media/照片/肖像/手部研究.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "沉默",
+      "name": "沉默.jpg",
+      "file": "media/照片/肖像/沉默.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "十字路口",
+      "name": "十字路口.jpg",
+      "file": "media/照片/街头/十字路口.jpg",
+      "category": "街头",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "夜色行人",
+      "name": "夜色行人.jpg",
+      "file": "media/照片/街头/夜色行人.jpg",
+      "category": "街头",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "雨后霓虹",
+      "name": "雨后霓虹.jpg",
+      "file": "media/照片/街头/雨后霓虹.jpg",
+      "category": "街头",
+      "type": "image",
+      "featured": true
+    },
+    {
+      "id": "午后三点",
+      "name": "午后三点.jpg",
+      "file": "media/照片/静物/午后三点.jpg",
+      "category": "静物",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "器物志",
+      "name": "器物志.jpg",
+      "file": "media/照片/静物/器物志.jpg",
+      "category": "静物",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "旧书与影",
+      "name": "旧书与影.jpg",
+      "file": "media/照片/静物/旧书与影.jpg",
+      "category": "静物",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "山脊晨雾",
+      "name": "山脊晨雾.jpg",
+      "file": "media/照片/风景/山脊晨雾.jpg",
+      "category": "风景",
+      "type": "image",
+      "featured": true
+    },
+    {
+      "id": "峡谷",
+      "name": "峡谷.jpg",
+      "file": "media/照片/风景/峡谷.jpg",
+      "category": "风景",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "远岸",
+      "name": "远岸.jpg",
+      "file": "media/照片/风景/远岸.jpg",
+      "category": "风景",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "雾湖",
+      "name": "雾湖.jpg",
+      "file": "media/照片/风景/雾湖.jpg",
+      "category": "风景",
+      "type": "image",
+      "featured": false
+    }
+  ],
+  "videos": [
+    {
+      "id": "未至之境",
+      "name": "未至之境.mp4",
+      "file": "media/视频/广告/未至之境.mp4",
+      "poster": "media/视频/广告/未至之境.jpg",
+      "category": "广告",
+      "type": "video",
+      "featured": true
+    },
+    {
+      "id": "四季书",
+      "name": "四季书.mp4",
+      "file": "media/视频/短片/四季书.mp4",
+      "poster": "media/视频/短片/四季书.jpg",
+      "category": "短片",
+      "type": "video",
+      "featured": true
+    },
+    {
+      "id": "手工的温度",
+      "name": "手工的温度.mp4",
+      "file": "media/视频/纪录/手工的温度.mp4",
+      "poster": "media/视频/纪录/手工的温度.jpg",
+      "category": "纪录",
+      "type": "video",
+      "featured": false
+    }
+  ]
+}
