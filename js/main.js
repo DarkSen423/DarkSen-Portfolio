@@ -156,6 +156,7 @@
       img.src = it.thumb || (it.type === "video" ? it.poster || it.file : it.file);
       img.alt = "";
       img.loading = "lazy";
+      img.decoding = "async";
       img.draggable = false;
       frame.appendChild(img);
 
@@ -256,6 +257,7 @@
       img.src = it.thumb || (it.type === "video" ? it.poster || it.file : it.file);
       img.alt = "";
       img.loading = "lazy";
+      img.decoding = "async";
       img.draggable = false;
       frame.appendChild(img);
 

@@ -22,17 +22,20 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate content.json
+      - name: Install deps
+        run: pip install Pillow
+
+      - name: Generate content.json + thumbs
         run: python build.py
 
       - name: Commit if changed
         run: |
-          if ! git diff --quiet content.json; then
+          git add content.json media/_thumbs
+          if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add content.json
-            git commit -m "chore: rebuild content.json"
+            git commit -m "chore: rebuild content.json and thumbs"
             git push
           else
-            echo "content.json unchanged"
+            echo "content unchanged"
           fi

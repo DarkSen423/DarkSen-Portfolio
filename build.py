@@ -24,8 +24,8 @@ IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".bmp"}
 VIDEO_EXTS = {".mp4", ".mov", ".webm", ".m4v"}
 POSTER_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
 
-THUMB_MAX = 900      # 缩略图长边
-THUMB_QUALITY = 82
+THUMB_MAX = 640      # 缩略图长边
+THUMB_QUALITY = 78
 
 # 展示用分类顺序（未列出的子文件夹排在后面，按名称）
 PHOTO_CAT_ORDER = ["肖像", "风景", "建筑", "静物", "街头"]
@@ -69,12 +69,12 @@ def make_thumb(src: Path) -> tuple[int, int, str | None]:
             w, h = im.size
             scale = min(1.0, THUMB_MAX / max(w, h))
             tw, th = max(1, int(w * scale)), max(1, int(h * scale))
-            out_rel = f"media/_thumbs/{src.stem}.jpg"
+            out_rel = f"media/_thumbs/{src.stem}.webp"
             out_path = ROOT / out_rel
             out_path.parent.mkdir(parents=True, exist_ok=True)
             if not out_path.exists() or out_path.stat().st_mtime < src.stat().st_mtime:
                 im.resize((tw, th), Image.LANCZOS).save(
-                    out_path, "JPEG", quality=THUMB_QUALITY, optimize=True
+                    out_path, "WEBP", quality=THUMB_QUALITY, method=6
                 )
             # 带版本号，避免浏览器用旧缓存
             ver = int(out_path.stat().st_mtime)
