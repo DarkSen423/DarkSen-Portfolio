@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""扫描 media/ 目录，生成 content.json。
+"""扫描 media/ 目录，生成 content.json + 缩略图。
 照片 / 视频 / 精选照片 / 精选视频 四个文件夹即数据源。
 """
 from __future__ import annotations
 
 import json
-import mimetypes
 import re
 from pathlib import Path
+
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent
 MEDIA = ROOT / "media"
 OUT = ROOT / "content.json"
+THUMB_DIR = MEDIA / "_thumbs"
 
 PHOTO_DIR = MEDIA / "照片"
 VIDEO_DIR = MEDIA / "视频"
@@ -21,6 +23,9 @@ FEATURED_VIDEO_DIR = MEDIA / "精选视频"
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".bmp"}
 VIDEO_EXTS = {".mp4", ".mov", ".webm", ".m4v"}
 POSTER_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
+
+THUMB_MAX = 900      # 缩略图长边
+THUMB_QUALITY = 82
 
 # 展示用分类顺序（未列出的子文件夹排在后面，按名称）
 PHOTO_CAT_ORDER = ["肖像", "风景", "建筑", "静物", "街头"]
@@ -56,6 +61,28 @@ def category_of(path: Path, base: Path) -> str:
     return sub.parts[0] if len(sub.parts) > 1 else ""
 
 
+def make_thumb(src: Path) -> tuple[int, int, str | None]:
+    """生成缩略图，返回 (宽, 高, 缩略图相对路径)。按 EXIF 自动转正。"""
+    try:
+        with Image.open(src) as im:
+            im = ImageOps.exif_transpose(im).convert("RGB")
+            w, h = im.size
+            scale = min(1.0, THUMB_MAX / max(w, h))
+            tw, th = max(1, int(w * scale)), max(1, int(h * scale))
+            out_rel = f"media/_thumbs/{src.stem}.jpg"
+            out_path = ROOT / out_rel
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            if not out_path.exists() or out_path.stat().st_mtime < src.stat().st_mtime:
+                im.resize((tw, th), Image.LANCZOS).save(
+                    out_path, "JPEG", quality=THUMB_QUALITY, optimize=True
+                )
+            # 带版本号，避免浏览器用旧缓存
+            ver = int(out_path.stat().st_mtime)
+            return w, h, f"{out_rel}?v={ver}"
+    except Exception:
+        return 0, 0, None
+
+
 def build_photos() -> tuple[list[dict], list[str]]:
     files = list_media(PHOTO_DIR, IMAGE_EXTS)
     # 精选照片若不在照片/里，也并入图库
@@ -70,22 +97,30 @@ def build_photos() -> tuple[list[dict], list[str]]:
         cat = category_of(p, PHOTO_DIR)
         if cat:
             cats.add(cat)
+        w, h, thumb = make_thumb(p)
         items.append(
             {
                 "id": p.stem,
                 "name": p.name,
                 "file": rel(p),
+                "thumb": thumb,
+                "width": w,
+                "height": h,
                 "category": cat,
                 "type": "image",
             }
         )
 
     for p in extra:
+        w, h, thumb = make_thumb(p)
         items.append(
             {
                 "id": p.stem,
                 "name": p.name,
                 "file": rel(p),
+                "thumb": thumb,
+                "width": w,
+                "height": h,
                 "category": "",
                 "type": "image",
             }
@@ -123,11 +158,20 @@ def build_videos() -> tuple[list[dict], list[str]]:
                 if cand.is_file():
                     poster = rel(cand)
                     break
+        w = h = 0
+        thumb = None
+        if poster:
+            poster_path = ROOT / poster
+            if poster_path.is_file():
+                w, h, thumb = make_thumb(poster_path)
         return {
             "id": p.stem,
             "name": p.name,
             "file": rel(p),
             "poster": poster,
+            "thumb": thumb,
+            "width": w,
+            "height": h,
             "category": cat,
             "type": "video",
         }
@@ -157,15 +201,14 @@ def build() -> dict:
     photos, photo_cats = build_photos()
     videos, video_cats = build_videos()
 
+    # 精选 = 精选文件夹里的同名文件，精确匹配（不做模糊匹配）
     f_photo_names = featured_names(FEATURED_PHOTO_DIR, IMAGE_EXTS)
     f_video_names = featured_names(FEATURED_VIDEO_DIR, VIDEO_EXTS)
-    f_photo_stems = {stem_key(n) for n in f_photo_names}
-    f_video_stems = {stem_key(n) for n in f_video_names}
 
     for it in photos:
-        it["featured"] = it["name"] in f_photo_names or stem_key(it["name"]) in f_photo_stems
+        it["featured"] = it["name"] in f_photo_names
     for it in videos:
-        it["featured"] = it["name"] in f_video_names or stem_key(it["name"]) in f_video_stems
+        it["featured"] = it["name"] in f_video_names
 
     data = {
         "photoCategories": [{"id": c, "label": c} for c in photo_cats],

@@ -53,6 +53,12 @@
   function observeReveals() {
     document.querySelectorAll(".reveal:not(.in)").forEach((el) => io.observe(el));
   }
+  // 立即触发首屏入场，不等 content.json
+  observeReveals();
+  // 兜底：JS 正常跑起来 1.2s 后强制显示，避免任何原因卡住
+  setTimeout(() => {
+    document.querySelectorAll(".reveal:not(.in)").forEach((el) => el.classList.add("in"));
+  }, 1200);
 
   /* ---------- 内容加载 ---------- */
   async function loadContent() {
@@ -71,25 +77,13 @@
     return { images: [], videos: [], photoCategories: [], videoCategories: [] };
   }
 
-  /* ---------- 图片尺寸 ---------- */
-  function measure(src) {
-    return new Promise((resolve) => {
-      const img = new Image();
-      img.onload = () =>
-        resolve({ w: img.naturalWidth || 3, h: img.naturalHeight || 4, ok: true });
-      img.onerror = () => resolve({ w: 3, h: 4, ok: false });
-      img.src = src;
+  /* ---------- 图片尺寸：直接读 content.json 里的 width/height，无需下载原图 ---------- */
+  function buildAspectMap(list, map) {
+    list.forEach((it) => {
+      const w = it.width || 0;
+      const h = it.height || 0;
+      map.set(it.id, w > 0 && h > 0 ? w / h : 0.75);
     });
-  }
-
-  async function measureAll(list, map) {
-    await Promise.all(
-      list.map(async (it) => {
-        const src = it.poster || it.file;
-        const m = await measure(src);
-        map.set(it.id, m.w / m.h);
-      })
-    );
   }
 
   /* ---------- 竖版瀑布流 ----------
@@ -159,11 +153,10 @@
       frame.style.paddingTop = (1 / a) * 100 + "%";
 
       const img = document.createElement("img");
-      img.src = it.type === "video" ? it.poster || it.file : it.file;
+      img.src = it.thumb || (it.type === "video" ? it.poster || it.file : it.file);
       img.alt = "";
       img.loading = "lazy";
       img.draggable = false;
-
       frame.appendChild(img);
 
       if (it.type === "video") {
@@ -189,7 +182,7 @@
 
   function mediaCard(it, index, opts = {}) {
     const showLabel = opts.showLabel !== false;
-    const src = it.type === "video" ? it.poster || it.file : it.file;
+    const src = it.thumb || (it.type === "video" ? it.poster || it.file : it.file);
     return `
       <a class="card" href="#" data-id="${it.id}" data-type="${it.type}">
         <div class="card-media ${opts.ratio || "ratio-landscape"}">
@@ -214,11 +207,71 @@
       </a>`;
   }
 
-  /* ---------- 主页精选：紧密条带 ---------- */
+  /* ---------- 主页精选：横向排列（不用瀑布流）---------- */
   function renderHomeStrip(container, items, aspectMap) {
     if (!container) return;
-    // 精选用横向 justified 两行内，更像精选墙
-    layoutJustified(container, items, aspectMap, { compact: false });
+    container.innerHTML = "";
+    container.style.padding = "0";
+    container.style.width = "100%";
+
+    const width = container.clientWidth;
+    if (width <= 0 || !items.length) return;
+
+    const gapX = GAP_X;
+    const gapY = GAP_Y;
+
+    // 统一高度，宽度随比例 → 横向一排
+    const rowH = Math.max(180, Math.min(320, width / 4.2));
+    const maxW = width;
+
+    const row = document.createElement("div");
+    row.className = "hstrip";
+    row.style.display = "flex";
+    row.style.flexWrap = "wrap";
+    row.style.gap = gapY + "px " + gapX + "px";
+    row.style.width = "100%";
+
+    items.forEach((it) => {
+      const a = aspectMap.get(it.id) || 1;
+      let w = rowH * a;
+      // 单张过宽就压缩到不超过行宽的一半
+      if (w > maxW * 0.55) w = maxW * 0.55;
+
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "mcell";
+      cell.style.width = w + "px";
+      cell.style.height = rowH + "px";
+      cell.style.flex = "0 0 auto";
+      cell.dataset.id = it.id;
+      cell.dataset.type = it.type;
+      cell.setAttribute("aria-label", it.name || it.id);
+
+      const frame = document.createElement("div");
+      frame.className = "mframe";
+      frame.style.paddingTop = "0";
+      frame.style.height = "100%";
+
+      const img = document.createElement("img");
+      img.src = it.thumb || (it.type === "video" ? it.poster || it.file : it.file);
+      img.alt = "";
+      img.loading = "lazy";
+      img.draggable = false;
+      frame.appendChild(img);
+
+      if (it.type === "video") {
+        const play = document.createElement("span");
+        play.className = "jplay";
+        play.innerHTML =
+          '<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M6 4.5v9l8-4.5-8-4.5z" fill="currentColor"/></svg>';
+        frame.appendChild(play);
+      }
+
+      cell.appendChild(frame);
+      row.appendChild(cell);
+    });
+
+    container.appendChild(row);
   }
 
   /* ---------- 灯箱 ---------- */
@@ -335,10 +388,8 @@
     const images = data.images || [];
     const videos = data.videos || [];
 
-    await Promise.all([
-      measureAll(images, state.imageAspects),
-      measureAll(videos, state.videoAspects),
-    ]);
+    buildAspectMap(images, state.imageAspects);
+    buildAspectMap(videos, state.videoAspects);
 
     /* 主页 */
     const featImgs = images.filter((x) => x.featured).slice(0, 6);
@@ -347,12 +398,7 @@
     const homeImgs = document.querySelector("[data-featured='images']");
     const homeVids = document.querySelector("[data-featured='videos']");
     if (homeImgs) renderHomeStrip(homeImgs, featImgs, state.imageAspects);
-    if (homeVids) {
-      // 精选视频：两列宽卡，保留播放钮
-      homeVids.innerHTML = featVids
-        .map((it, i) => mediaCard(it, i, { ratio: "ratio-video", showLabel: true }))
-        .join("");
-    }
+    if (homeVids) renderHomeStrip(homeVids, featVids, state.videoAspects);
 
     const setStat = (k, v) => {
       const el = document.querySelector(`[data-stat='${k}']`);
@@ -422,7 +468,7 @@
     const homeImgs = document.querySelector("[data-featured='images']");
     if (homeImgs) {
       const feat = images.filter((x) => x.featured).slice(0, 6);
-      layoutJustified(homeImgs, feat, state.imageAspects);
+      renderHomeStrip(homeImgs, feat, state.imageAspects);
     }
 
     const galleryRoot = document.querySelector("[data-gallery]");
