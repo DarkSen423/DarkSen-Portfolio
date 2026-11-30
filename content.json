@@ -61,25 +61,225 @@
       "featured": false
     },
     {
-      "id": "侧影",
-      "name": "侧影.jpg",
-      "file": "media/照片/肖像/侧影.jpg",
-      "category": "肖像",
-      "type": "image",
-      "featured": true
-    },
-    {
-      "id": "手部研究",
-      "name": "手部研究.jpg",
-      "file": "media/照片/肖像/手部研究.jpg",
+      "id": "30be252a19164cf6bb6b793ebdc7742c",
+      "name": "30be252a19164cf6bb6b793ebdc7742c.jpg",
+      "file": "media/照片/肖像/30be252a19164cf6bb6b793ebdc7742c.jpg",
       "category": "肖像",
       "type": "image",
       "featured": false
     },
     {
-      "id": "沉默",
-      "name": "沉默.jpg",
-      "file": "media/照片/肖像/沉默.jpg",
+      "id": "_DSC6231",
+      "name": "_DSC6231.JPG",
+      "file": "media/照片/肖像/_DSC6231.JPG",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC7693",
+      "name": "_DSC7693.jpg",
+      "file": "media/照片/肖像/_DSC7693.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC7699",
+      "name": "_DSC7699.jpg",
+      "file": "media/照片/肖像/_DSC7699.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC7700",
+      "name": "_DSC7700.jpg",
+      "file": "media/照片/肖像/_DSC7700.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC7703",
+      "name": "_DSC7703.jpg",
+      "file": "media/照片/肖像/_DSC7703.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC7729",
+      "name": "_DSC7729.jpg",
+      "file": "media/照片/肖像/_DSC7729.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC7743",
+      "name": "_DSC7743.jpg",
+      "file": "media/照片/肖像/_DSC7743.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC7752",
+      "name": "_DSC7752.jpg",
+      "file": "media/照片/肖像/_DSC7752.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC7755",
+      "name": "_DSC7755.jpg",
+      "file": "media/照片/肖像/_DSC7755.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC7762",
+      "name": "_DSC7762.jpg",
+      "file": "media/照片/肖像/_DSC7762.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC8114",
+      "name": "_DSC8114.jpg",
+      "file": "media/照片/肖像/_DSC8114.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC8119",
+      "name": "_DSC8119.jpg",
+      "file": "media/照片/肖像/_DSC8119.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC8129",
+      "name": "_DSC8129.jpg",
+      "file": "media/照片/肖像/_DSC8129.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC8150",
+      "name": "_DSC8150.jpg",
+      "file": "media/照片/肖像/_DSC8150.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC8173",
+      "name": "_DSC8173.jpg",
+      "file": "media/照片/肖像/_DSC8173.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC8182",
+      "name": "_DSC8182.jpg",
+      "file": "media/照片/肖像/_DSC8182.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC8277",
+      "name": "_DSC8277.jpg",
+      "file": "media/照片/肖像/_DSC8277.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC9261",
+      "name": "_DSC9261.JPG",
+      "file": "media/照片/肖像/_DSC9261.JPG",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC9285",
+      "name": "_DSC9285.JPG",
+      "file": "media/照片/肖像/_DSC9285.JPG",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC9306",
+      "name": "_DSC9306.jpg",
+      "file": "media/照片/肖像/_DSC9306.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC9316",
+      "name": "_DSC9316.jpg",
+      "file": "media/照片/肖像/_DSC9316.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_MGM8392",
+      "name": "_MGM8392.jpg",
+      "file": "media/照片/肖像/_MGM8392.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_MGM8396",
+      "name": "_MGM8396.jpg",
+      "file": "media/照片/肖像/_MGM8396.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_MGM8594",
+      "name": "_MGM8594.jpg",
+      "file": "media/照片/肖像/_MGM8594.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_MGM8610",
+      "name": "_MGM8610.jpg",
+      "file": "media/照片/肖像/_MGM8610.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_MGM8824",
+      "name": "_MGM8824.jpg",
+      "file": "media/照片/肖像/_MGM8824.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_MGM8835",
+      "name": "_MGM8835.jpg",
+      "file": "media/照片/肖像/_MGM8835.jpg",
       "category": "肖像",
       "type": "image",
       "featured": false
@@ -163,6 +363,14 @@
       "category": "风景",
       "type": "image",
       "featured": false
+    },
+    {
+      "id": "侧影",
+      "name": "侧影.jpg",
+      "file": "media/精选照片/侧影.jpg",
+      "category": "",
+      "type": "image",
+      "featured": true
     }
   ],
   "videos": [
