@@ -91,6 +91,7 @@ def build_photos() -> tuple[list[dict], list[str]]:
             }
         )
 
+    items.sort(key=lambda x: x["name"])
     ordered = sorted(
         cats,
         key=lambda c: (PHOTO_CAT_ORDER.index(c) if c in PHOTO_CAT_ORDER else 999, c),
@@ -140,6 +141,7 @@ def build_videos() -> tuple[list[dict], list[str]]:
     for p in extra:
         items.append(entry(p, ""))
 
+    items.sort(key=lambda x: x["name"])
     ordered = sorted(
         cats,
         key=lambda c: (VIDEO_CAT_ORDER.index(c) if c in VIDEO_CAT_ORDER else 999, c),

@@ -37,30 +37,6 @@
   ],
   "images": [
     {
-      "id": "光的阶梯",
-      "name": "光的阶梯.jpg",
-      "file": "media/照片/建筑/光的阶梯.jpg",
-      "category": "建筑",
-      "type": "image",
-      "featured": true
-    },
-    {
-      "id": "混凝土",
-      "name": "混凝土.jpg",
-      "file": "media/照片/建筑/混凝土.jpg",
-      "category": "建筑",
-      "type": "image",
-      "featured": false
-    },
-    {
-      "id": "立面研究",
-      "name": "立面研究.jpg",
-      "file": "media/照片/建筑/立面研究.jpg",
-      "category": "建筑",
-      "type": "image",
-      "featured": false
-    },
-    {
       "id": "30be252a19164cf6bb6b793ebdc7742c",
       "name": "30be252a19164cf6bb6b793ebdc7742c.jpg",
       "file": "media/照片/肖像/30be252a19164cf6bb6b793ebdc7742c.jpg",
@@ -69,9 +45,57 @@
       "featured": false
     },
     {
-      "id": "_DSC6231",
-      "name": "_DSC6231.JPG",
-      "file": "media/照片/肖像/_DSC6231.JPG",
+      "id": "_DSC0804",
+      "name": "_DSC0804.jpg",
+      "file": "media/照片/肖像/_DSC0804.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC0829",
+      "name": "_DSC0829.jpg",
+      "file": "media/照片/肖像/_DSC0829.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC0838",
+      "name": "_DSC0838.jpg",
+      "file": "media/照片/肖像/_DSC0838.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC0850",
+      "name": "_DSC0850.jpg",
+      "file": "media/照片/肖像/_DSC0850.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC0853",
+      "name": "_DSC0853.jpg",
+      "file": "media/照片/肖像/_DSC0853.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC0855",
+      "name": "_DSC0855.jpg",
+      "file": "media/照片/肖像/_DSC0855.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC0870",
+      "name": "_DSC0870.jpg",
+      "file": "media/照片/肖像/_DSC0870.jpg",
       "category": "肖像",
       "type": "image",
       "featured": false
@@ -205,38 +229,6 @@
       "featured": false
     },
     {
-      "id": "_DSC9261",
-      "name": "_DSC9261.JPG",
-      "file": "media/照片/肖像/_DSC9261.JPG",
-      "category": "肖像",
-      "type": "image",
-      "featured": false
-    },
-    {
-      "id": "_DSC9285",
-      "name": "_DSC9285.JPG",
-      "file": "media/照片/肖像/_DSC9285.JPG",
-      "category": "肖像",
-      "type": "image",
-      "featured": false
-    },
-    {
-      "id": "_DSC9306",
-      "name": "_DSC9306.jpg",
-      "file": "media/照片/肖像/_DSC9306.jpg",
-      "category": "肖像",
-      "type": "image",
-      "featured": false
-    },
-    {
-      "id": "_DSC9316",
-      "name": "_DSC9316.jpg",
-      "file": "media/照片/肖像/_DSC9316.jpg",
-      "category": "肖像",
-      "type": "image",
-      "featured": false
-    },
-    {
       "id": "_MGM8392",
       "name": "_MGM8392.jpg",
       "file": "media/照片/肖像/_MGM8392.jpg",
@@ -285,28 +277,68 @@
       "featured": false
     },
     {
+      "id": "_aSC9260",
+      "name": "_aSC9260.JPG",
+      "file": "media/照片/肖像/_aSC9260.JPG",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_aSC9261",
+      "name": "_aSC9261.JPG",
+      "file": "media/照片/肖像/_aSC9261.JPG",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_aSC9285",
+      "name": "_aSC9285.JPG",
+      "file": "media/照片/肖像/_aSC9285.JPG",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_aSC9306",
+      "name": "_aSC9306.jpg",
+      "file": "media/照片/肖像/_aSC9306.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_aSC9316",
+      "name": "_aSC9316.jpg",
+      "file": "media/照片/肖像/_aSC9316.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "侧影",
+      "name": "侧影.jpg",
+      "file": "media/精选照片/侧影.jpg",
+      "category": "",
+      "type": "image",
+      "featured": true
+    },
+    {
+      "id": "光的阶梯",
+      "name": "光的阶梯.jpg",
+      "file": "media/照片/建筑/光的阶梯.jpg",
+      "category": "建筑",
+      "type": "image",
+      "featured": true
+    },
+    {
       "id": "十字路口",
       "name": "十字路口.jpg",
       "file": "media/照片/街头/十字路口.jpg",
       "category": "街头",
       "type": "image",
       "featured": false
-    },
-    {
-      "id": "夜色行人",
-      "name": "夜色行人.jpg",
-      "file": "media/照片/街头/夜色行人.jpg",
-      "category": "街头",
-      "type": "image",
-      "featured": false
-    },
-    {
-      "id": "雨后霓虹",
-      "name": "雨后霓虹.jpg",
-      "file": "media/照片/街头/雨后霓虹.jpg",
-      "category": "街头",
-      "type": "image",
-      "featured": true
     },
     {
       "id": "午后三点",
@@ -325,10 +357,10 @@
       "featured": false
     },
     {
-      "id": "旧书与影",
-      "name": "旧书与影.jpg",
-      "file": "media/照片/静物/旧书与影.jpg",
-      "category": "静物",
+      "id": "夜色行人",
+      "name": "夜色行人.jpg",
+      "file": "media/照片/街头/夜色行人.jpg",
+      "category": "街头",
       "type": "image",
       "featured": false
     },
@@ -349,6 +381,30 @@
       "featured": false
     },
     {
+      "id": "旧书与影",
+      "name": "旧书与影.jpg",
+      "file": "media/照片/静物/旧书与影.jpg",
+      "category": "静物",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "混凝土",
+      "name": "混凝土.jpg",
+      "file": "media/照片/建筑/混凝土.jpg",
+      "category": "建筑",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "立面研究",
+      "name": "立面研究.jpg",
+      "file": "media/照片/建筑/立面研究.jpg",
+      "category": "建筑",
+      "type": "image",
+      "featured": false
+    },
+    {
       "id": "远岸",
       "name": "远岸.jpg",
       "file": "media/照片/风景/远岸.jpg",
@@ -357,32 +413,23 @@
       "featured": false
     },
     {
+      "id": "雨后霓虹",
+      "name": "雨后霓虹.jpg",
+      "file": "media/照片/街头/雨后霓虹.jpg",
+      "category": "街头",
+      "type": "image",
+      "featured": true
+    },
+    {
       "id": "雾湖",
       "name": "雾湖.jpg",
       "file": "media/照片/风景/雾湖.jpg",
       "category": "风景",
       "type": "image",
       "featured": false
-    },
-    {
-      "id": "侧影",
-      "name": "侧影.jpg",
-      "file": "media/精选照片/侧影.jpg",
-      "category": "",
-      "type": "image",
-      "featured": true
     }
   ],
   "videos": [
-    {
-      "id": "未至之境",
-      "name": "未至之境.mp4",
-      "file": "media/视频/广告/未至之境.mp4",
-      "poster": "media/视频/广告/未至之境.jpg",
-      "category": "广告",
-      "type": "video",
-      "featured": true
-    },
     {
       "id": "四季书",
       "name": "四季书.mp4",
@@ -400,6 +447,15 @@
       "category": "纪录",
       "type": "video",
       "featured": false
+    },
+    {
+      "id": "未至之境",
+      "name": "未至之境.mp4",
+      "file": "media/视频/广告/未至之境.mp4",
+      "poster": "media/视频/广告/未至之境.jpg",
+      "category": "广告",
+      "type": "video",
+      "featured": true
     }
   ]
 }

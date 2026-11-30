@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """本地预览服务器：访问 content.json 时实时扫描 media/，放入文件刷新即见。
+分类 = media/照片、media/视频 下的子文件夹，直接增删改文件夹即可。
 用法:  python3 serve.py  [端口, 默认 8765]
 """
 from __future__ import annotations
@@ -21,7 +22,6 @@ class Handler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
     def log_message(self, fmt, *args):
-        # 精简日志
         if "content.json" in (args[0] if args else ""):
             return
         super().log_message(fmt, *args)
@@ -45,7 +45,8 @@ def main() -> None:
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
     host = "127.0.0.1"
     httpd = ThreadingHTTPServer((host, port), Handler)
-    print(f"LUMEN 预览:  http://{host}:{port}/")
+    print(f"DarkSen 预览:  http://{host}:{port}/")
+    print("分类 = media/照片、media/视频 下的子文件夹，直接改文件夹即可。")
     print("将作品放入 media/照片、media/视频、media/精选照片、media/精选视频 后刷新页面即可。")
     try:
         httpd.serve_forever()

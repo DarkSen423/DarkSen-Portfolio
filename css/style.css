@@ -413,16 +413,11 @@ ul {
 }
 
 /* ---------- Featured Cards (home) ---------- */
+/* 精选墙走瀑布流，禁用旧的 12 栏网格 */
 .featured-grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: clamp(1.25rem, 2.5vw, 2rem);
+  display: block;
+  width: 100%;
 }
-
-.featured-grid .card:nth-child(1) { grid-column: span 7; }
-.featured-grid .card:nth-child(2) { grid-column: span 5; margin-top: 4.5rem; }
-.featured-grid .card:nth-child(3) { grid-column: span 5; }
-.featured-grid .card:nth-child(4) { grid-column: span 7; margin-top: -2.5rem; }
 
 .card {
   display: block;
@@ -434,7 +429,7 @@ ul {
   position: relative;
   overflow: hidden;
   background: var(--bg-soft);
-  border-radius: var(--radius);
+  border-radius: 10px;
 }
 
 .card-media img {
@@ -609,31 +604,39 @@ ul {
   color: var(--white);
 }
 
-/* ---------- Justified 紧密拼接 ---------- */
-.jgrid {
+/* ---------- 竖版瀑布流（横竖间距相同）---------- */
+.mgrid {
   width: 100%;
   overflow: hidden;
 }
 
-.jrow {
-  display: flex;
-  align-items: stretch;
-  width: 100%;
+.mcol {
+  min-width: 0;
 }
 
-.jcell {
-  position: relative;
+.mcell {
   display: block;
+  width: 100%;
   padding: 0;
   border: 0;
-  background: var(--bg-soft);
-  overflow: hidden;
+  background: none;
   cursor: pointer;
-  flex: 0 0 auto;
-  border-radius: 1px;
 }
 
-.jcell img {
+.mframe {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-soft);
+  border-radius: 10px;
+  line-height: 0;
+  font-size: 0;
+}
+
+.mframe img {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -642,12 +645,12 @@ ul {
   user-select: none;
 }
 
-.jcell:hover img {
+.mcell:hover .mframe img {
   transform: scale(1.04);
   filter: brightness(1.04);
 }
 
-.jcell::after {
+.mframe::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -657,7 +660,7 @@ ul {
   pointer-events: none;
 }
 
-.jcell:hover::after {
+.mcell:hover .mframe::after {
   opacity: 1;
 }
 
@@ -677,14 +680,15 @@ ul {
   -webkit-backdrop-filter: blur(8px);
   transition: all 0.4s var(--ease);
   pointer-events: none;
+  z-index: 2;
 }
 
-.jcell:hover .jplay {
+.mcell:hover .jplay {
   background: rgba(22, 21, 19, 0.62);
   transform: scale(1.06);
 }
 
-/* 精选墙：也用拼接，限制最大高度更舒展 */
+/* 精选墙 */
 [data-featured] {
   margin-bottom: 0;
 }
@@ -730,26 +734,6 @@ ul {
 .gallery-grid {
   padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(5rem, 10vw, 8rem);
   width: 100%;
-}
-
-.gallery-grid .card-media {
-  aspect-ratio: 4 / 5;
-}
-
-.gallery-grid .card:nth-child(3n + 2) .card-media {
-  aspect-ratio: 4 / 5;
-}
-
-.gallery-grid .card:nth-child(3n) .card-media {
-  aspect-ratio: 4 / 4.2;
-}
-
-.gallery-grid.video-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
-}
-
-.gallery-grid.video-grid .card-media {
-  aspect-ratio: 16 / 10;
 }
 
 .card-empty {
@@ -910,7 +894,7 @@ ul {
   max-height: 88vh;
   overflow: auto;
   background: var(--bg);
-  border-radius: 4px;
+  border-radius: 12px;
   transform: translateY(24px) scale(0.98);
   transition: transform 0.55s var(--ease);
   box-shadow: 0 40px 100px rgba(0, 0, 0, 0.4);
@@ -934,50 +918,33 @@ ul {
   background: var(--ink);
 }
 
-.lightbox-body {
-  padding: 2rem clamp(1.5rem, 4vw, 2.75rem) 2.5rem;
-}
-
-.lightbox-body .eyebrow {
-  margin-bottom: 0.75rem;
-}
-
-.lightbox-body h3 {
-  font-family: var(--font-display);
-  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  margin-bottom: 1rem;
-}
-
-.lightbox-body .note {
-  color: var(--ink-soft);
-  line-height: 1.85;
-  max-width: 56ch;
-  margin-bottom: 1.5rem;
-}
-
-.lightbox-meta {
+.lightbox-brandbar {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1.75rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.15rem clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--ink);
+  color: var(--white);
 }
 
-.lightbox-meta div span {
-  display: block;
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.35rem;
+.bb-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(250, 249, 247, 0.18);
 }
 
-.lightbox-meta div strong {
+.bb-mark {
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
   font-weight: 500;
-  font-size: 14px;
+  color: rgba(250, 249, 247, 0.92);
+  white-space: nowrap;
+}
+
+.bb-dot {
+  color: var(--accent);
 }
 
 .lightbox-close {

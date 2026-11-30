@@ -3,7 +3,8 @@
 (function () {
   "use strict";
 
-  const GAP = 12; // 作品之间的缝隙（间距）
+  const GAP_X = 16; // 横向间距（列与列之间）
+  const GAP_Y = 30; // 纵向间距（上下作品之间）
   // 边距 = 页面容器留白（与视频库一致），不额外 padding
   const state = {
     data: null,
@@ -91,90 +92,94 @@
     );
   }
 
-  /* ---------- Justified 布局 ----------
-     同一行等高，行高 = (容器宽 - (n-1)*gap) / Σ宽高比
-     缝隙与外边距均为 GAP */
+  /* ---------- 竖版瀑布流 ----------
+     多列纵向流动。横纵间距分别由 GAP_X / GAP_Y 控制。
+     每张放进当前最矮的列，自然错落；边距由外层 .container 控制 */
   function layoutJustified(container, items, aspectMap, opts = {}) {
     const compact = opts.compact || false;
     container.innerHTML = "";
     container.style.padding = "0";
     container.style.width = "100%";
 
-    // 边距由外层 .container 控制（与视频库一致）；这里只处理作品间距
     const width = container.clientWidth;
     if (width <= 0 || !items.length) return;
 
-    const gap = GAP;
-    // 目标行高：桌面约 280px，视频更舒展
-    const targetRowH = compact
-      ? Math.min(260, Math.max(160, width / 4))
-      : Math.min(300, Math.max(180, width / 5));
-    const maxRowH = targetRowH * 1.8;
+    const gapX = GAP_X;
+    const gapY = GAP_Y;
 
-    let row = [];
-    let rowAspect = 0;
+    // 列数：按宽度估算，竖版画廊略少列（格子更大更高）
+    let cols = Math.round(width / (compact ? 340 : 240));
+    cols = Math.max(2, Math.min(compact ? 3 : 5, cols));
+    if (width < 560) cols = 2;
 
-    const flushRow = (isLast) => {
-      if (!row.length) return;
-      const n = row.length;
-      const usable = width - gap * (n - 1);
-      // 末行同样顶满右缘，高度不超过 maxRowH（避免单张被拉得过高）
-      let h = usable / rowAspect;
-      h = Math.min(h, maxRowH);
-      if (!isLast) h = Math.min(h, maxRowH);
+    const colW = (width - gapX * (cols - 1)) / cols;
 
-      const rowEl = document.createElement("div");
-      rowEl.className = "jrow";
-      rowEl.style.height = h + "px";
-      rowEl.style.gap = gap + "px";
-      rowEl.style.marginBottom = isLast ? "0" : gap + "px";
+    const wrap = document.createElement("div");
+    wrap.className = "mgrid";
+    wrap.style.display = "flex";
+    wrap.style.gap = gapX + "px";
+    wrap.style.alignItems = "flex-start";
+    wrap.style.width = "100%";
 
-      row.forEach((it) => {
-        const a = aspectMap.get(it.id) || 1;
-        const w = a * h;
-        const cell = document.createElement("button");
-        cell.type = "button";
-        cell.className = "jcell";
-        cell.style.width = w + "px";
-        cell.dataset.id = it.id;
-        cell.dataset.type = it.type;
-        cell.setAttribute("aria-label", it.name || it.id);
+    const colEls = [];
+    const colH = new Array(cols).fill(0);
 
-        const img = document.createElement("img");
-        img.src = it.type === "video" ? it.poster || it.file : it.file;
-        img.alt = "";
-        img.loading = "lazy";
-        img.draggable = false;
-
-        if (it.type === "video") {
-          const play = document.createElement("span");
-          play.className = "jplay";
-          play.innerHTML =
-            '<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M6 4.5v9l8-4.5-8-4.5z" fill="currentColor"/></svg>';
-          cell.appendChild(img);
-          cell.appendChild(play);
-        } else {
-          cell.appendChild(img);
-        }
-        rowEl.appendChild(cell);
-      });
-
-      container.appendChild(rowEl);
-      row = [];
-      rowAspect = 0;
-    };
-
-    for (const it of items) {
-      const a = aspectMap.get(it.id) || 1;
-      row.push(it);
-      rowAspect += a;
-      const wAtTarget = rowAspect * targetRowH + gap * (row.length - 1);
-      if (wAtTarget >= width) {
-        const isLast = items.indexOf(it) === items.length - 1;
-        flushRow(isLast);
-      }
+    for (let i = 0; i < cols; i++) {
+      const col = document.createElement("div");
+      col.className = "mcol";
+      col.style.flex = "0 0 " + colW + "px";
+      col.style.width = colW + "px";
+      col.style.display = "flex";
+      col.style.flexDirection = "column";
+      col.style.gap = gapY + "px";
+      wrap.appendChild(col);
+      colEls.push(col);
     }
-    flushRow(true);
+
+    items.forEach((it) => {
+      const a = aspectMap.get(it.id) || 1;
+      const h = colW / a;
+
+      // 放进当前最矮的列 → 错落效果
+      let target = 0;
+      for (let i = 1; i < cols; i++) {
+        if (colH[i] < colH[target]) target = i;
+      }
+
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "mcell";
+      cell.style.width = "100%";
+      cell.dataset.id = it.id;
+      cell.dataset.type = it.type;
+      cell.setAttribute("aria-label", it.name || it.id);
+
+      const frame = document.createElement("div");
+      frame.className = "mframe";
+      frame.style.paddingTop = (1 / a) * 100 + "%";
+
+      const img = document.createElement("img");
+      img.src = it.type === "video" ? it.poster || it.file : it.file;
+      img.alt = "";
+      img.loading = "lazy";
+      img.draggable = false;
+
+      frame.appendChild(img);
+
+      if (it.type === "video") {
+        const play = document.createElement("span");
+        play.className = "jplay";
+        play.innerHTML =
+          '<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M6 4.5v9l8-4.5-8-4.5z" fill="currentColor"/></svg>';
+        frame.appendChild(play);
+      }
+
+      cell.appendChild(frame);
+      colEls[target].appendChild(cell);
+      colH[target] += h + gapY;
+    });
+
+    container.appendChild(wrap);
   }
 
   /* ---------- 卡片（精选 / 视频库备用） ---------- */
@@ -266,17 +271,6 @@
       img.alt = "";
       mediaWrap.appendChild(img);
     }
-
-    const title = item.name ? item.name.replace(/\.[^.]+$/, "") : item.id;
-    const set = (sel, val) => {
-      const el = lightbox.querySelector(sel);
-      if (el) el.textContent = val || "";
-    };
-    set("[data-lb-cat]", item.category);
-    set("[data-lb-title]", title);
-    set("[data-lb-note]", "");
-    set("[data-lb-year]", "");
-    set("[data-lb-loc]", item.file);
   }
 
   function closeLightbox() {
@@ -294,7 +288,7 @@
   }
 
   document.addEventListener("click", (e) => {
-    const cell = e.target.closest(".jcell, .card[data-id]");
+    const cell = e.target.closest(".mcell, .card[data-id]");
     if (cell && cell.dataset.id) {
       e.preventDefault();
       openLightbox(cell.dataset.id, cell.dataset.type || "image");
@@ -371,12 +365,12 @@
       pad((data.photoCategories || []).length + (data.videoCategories || []).length)
     );
 
-    /* 图片库 / 视频库 */
+    /* 图片库 / 视频库 —— 精选作品只出现在主页精选区，不在库里重复 */
     const galleryRoot = document.querySelector("[data-gallery]");
     if (galleryRoot) {
       const kind = galleryRoot.getAttribute("data-gallery");
       const isVideo = kind === "videos";
-      const items = isVideo ? videos : images;
+      const items = (isVideo ? videos : images).filter((x) => !x.featured);
       const aspects = isVideo ? state.videoAspects : state.imageAspects;
       const cats = isVideo ? data.videoCategories || [] : data.photoCategories || [];
       const pillsRoot = document.querySelector("[data-pills]");
@@ -434,7 +428,7 @@
     const galleryRoot = document.querySelector("[data-gallery]");
     if (galleryRoot) {
       const isVideo = galleryRoot.getAttribute("data-gallery") === "videos";
-      const items = isVideo ? videos : images;
+      const items = (isVideo ? videos : images).filter((x) => !x.featured);
       const aspects = isVideo ? state.videoAspects : state.imageAspects;
       const list =
         state.filter === "all"
