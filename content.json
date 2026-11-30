@@ -9,10 +9,6 @@
       "label": "风景"
     },
     {
-      "id": "建筑",
-      "label": "建筑"
-    },
-    {
       "id": "静物",
       "label": "静物"
     },
@@ -37,9 +33,33 @@
   ],
   "images": [
     {
-      "id": "30be252a19164cf6bb6b793ebdc7742c",
-      "name": "30be252a19164cf6bb6b793ebdc7742c.jpg",
-      "file": "media/照片/肖像/30be252a19164cf6bb6b793ebdc7742c.jpg",
+      "id": "_ASC9285",
+      "name": "_ASC9285.JPG",
+      "file": "media/照片/肖像/_ASC9285.JPG",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_ASC9305",
+      "name": "_ASC9305.JPG",
+      "file": "media/照片/肖像/_ASC9305.JPG",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_ASC9306",
+      "name": "_ASC9306.jpg",
+      "file": "media/照片/肖像/_ASC9306.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_ASC9316",
+      "name": "_ASC9316.jpg",
+      "file": "media/照片/肖像/_ASC9316.jpg",
       "category": "肖像",
       "type": "image",
       "featured": false
@@ -96,6 +116,14 @@
       "id": "_DSC0870",
       "name": "_DSC0870.jpg",
       "file": "media/照片/肖像/_DSC0870.jpg",
+      "category": "肖像",
+      "type": "image",
+      "featured": false
+    },
+    {
+      "id": "_DSC7692",
+      "name": "_DSC7692.jpg",
+      "file": "media/照片/肖像/_DSC7692.jpg",
       "category": "肖像",
       "type": "image",
       "featured": false
@@ -277,46 +305,6 @@
       "featured": false
     },
     {
-      "id": "_aSC9260",
-      "name": "_aSC9260.JPG",
-      "file": "media/照片/肖像/_aSC9260.JPG",
-      "category": "肖像",
-      "type": "image",
-      "featured": false
-    },
-    {
-      "id": "_aSC9261",
-      "name": "_aSC9261.JPG",
-      "file": "media/照片/肖像/_aSC9261.JPG",
-      "category": "肖像",
-      "type": "image",
-      "featured": false
-    },
-    {
-      "id": "_aSC9285",
-      "name": "_aSC9285.JPG",
-      "file": "media/照片/肖像/_aSC9285.JPG",
-      "category": "肖像",
-      "type": "image",
-      "featured": false
-    },
-    {
-      "id": "_aSC9306",
-      "name": "_aSC9306.jpg",
-      "file": "media/照片/肖像/_aSC9306.jpg",
-      "category": "肖像",
-      "type": "image",
-      "featured": false
-    },
-    {
-      "id": "_aSC9316",
-      "name": "_aSC9316.jpg",
-      "file": "media/照片/肖像/_aSC9316.jpg",
-      "category": "肖像",
-      "type": "image",
-      "featured": false
-    },
-    {
       "id": "侧影",
       "name": "侧影.jpg",
       "file": "media/精选照片/侧影.jpg",
@@ -327,8 +315,8 @@
     {
       "id": "光的阶梯",
       "name": "光的阶梯.jpg",
-      "file": "media/照片/建筑/光的阶梯.jpg",
-      "category": "建筑",
+      "file": "media/精选照片/光的阶梯.jpg",
+      "category": "",
       "type": "image",
       "featured": true
     },
@@ -385,22 +373,6 @@
       "name": "旧书与影.jpg",
       "file": "media/照片/静物/旧书与影.jpg",
       "category": "静物",
-      "type": "image",
-      "featured": false
-    },
-    {
-      "id": "混凝土",
-      "name": "混凝土.jpg",
-      "file": "media/照片/建筑/混凝土.jpg",
-      "category": "建筑",
-      "type": "image",
-      "featured": false
-    },
-    {
-      "id": "立面研究",
-      "name": "立面研究.jpg",
-      "file": "media/照片/建筑/立面研究.jpg",
-      "category": "建筑",
       "type": "image",
       "featured": false
     },
